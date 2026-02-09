@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 14
+names: ['B1', 'B2', 'B3', 'B4', 'B5', 'BO', 'BS', 'R1', 'R2', 'R3', 'R4', 'R5', 'RO', 'RS']
+
+roboflow:
+  workspace: sam-fplas
+  project: xjtlu-robomaster-2023-vrkmg
+  version: 2
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/sam-fplas/xjtlu-robomaster-2023-vrkmg/dataset/2

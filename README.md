@@ -15,7 +15,7 @@ Project description goes here.
    # 1. 确保在 WSL 里安装了依赖 (如果没有的话)
 pip install opencv-python openvino numpy
 
-# 2. 运行脚本 (注意用了 python3 和 反斜杠 \)
+   # 2. 运行脚本 (注意用了 python3 和 反斜杠 \)
 python3 src/ai_detector_model.py \
   --model "models/RobotDetectionModel/Model/0526.onnx" \
   --images "docs/XJTLU RoboMaster/train/images" \

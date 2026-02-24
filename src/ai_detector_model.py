@@ -79,6 +79,14 @@ class ArmorDetectorAutoLabeler:
             class_id = np.argmax(class_scores)
             
             if color_id == 2 or color_id == 3: continue # 过滤灰色/紫色
+
+            # 强制映射: 0=红 (Red), 1=蓝 (Blue)
+            # 原模型 (OpenVINO/C++) 输出习惯通常是: 0=蓝, 1=红
+            # 所以我们需要交换一下，以符合用户要求的 "0是红且1是蓝"
+            if color_id == 0:   # Model Blue
+                color_id = 1    # User Blue
+            elif color_id == 1: # Model Red
+                color_id = 0    # User Red
             
             # 解析关键点 Landmarks (x1,y1...x4,y4)
             landmarks = []
@@ -133,10 +141,21 @@ def generate_labels(detector, images_dir, output_dir=None):
             n_xc, n_yc, n_w, n_h = [x / side for x, side in zip(res['bbox'], [w_img, h_img, w_img, h_img])]
             
             # 归一化 Keypoints
-            kps_str = "".join([f"{kp[0]/w_img:.6f} {kp[1]/h_img:.6f} " for kp in res['landmarks']])
+            # 关键点展平: x1 y1 x2 y2 x3 y3 x4 y4
+            kps_flat = []
+            for kp in res['landmarks']:
+                kps_flat.append(kp[0]/w_img)
+                kps_flat.append(kp[1]/h_img)
+            
+            # 如果关键点不足4个点(8个值)，补0；虽然前面的逻辑保证了4个点，但为了安全
+            while len(kps_flat) < 8:
+                kps_flat.append(0.0)
+            
+            kps_str = " ".join([f"{v:.6f}" for v in kps_flat])
             
             # YOLO 格式: id xc yc w h pt1x pt1y ... pt4y conf
-            label_lines.append(f"{unique_class_id} {n_xc:.6f} {n_yc:.6f} {n_w:.6f} {n_h:.6f} {kps_str}{res['conf']:.4f}")
+            # 注意: 中间加一个空格
+            label_lines.append(f"{unique_class_id} {n_xc:.6f} {n_yc:.6f} {n_w:.6f} {n_h:.6f} {kps_str} {res['conf']:.4f}")
             
         with open(os.path.join(output_dir, img_path.stem + ".txt"), "w") as f:
             f.write("\n".join(label_lines))

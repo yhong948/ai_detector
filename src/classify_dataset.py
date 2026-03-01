@@ -413,8 +413,8 @@ if __name__ == "__main__":
     parser.add_argument("--pred", type=str, required=True, help="AI generated labels directory")
     parser.add_argument("--images", type=str, required=True, help="Original images directory")
     parser.add_argument("--output", type=str, default="docs/classified_output_dataset")
-    parser.add_argument("--conf-thresh", type=float, default=0.6, help="Filter AI predictions below this confidence (default: 0.6)")
-    parser.add_argument("--iou-thresh", type=float, default=0.10, help="IoU threshold for GT/Pred box matching (default: 0.10)")
+    parser.add_argument("--conf-thresh", type=float, default=0.5, help="Filter AI predictions below this confidence (default: 0.6)")
+    parser.add_argument("--iou-thresh", type=float, default=0.1, help="IoU threshold for GT/Pred box matching (default: 0.10)")
     
     args = parser.parse_args()
     
